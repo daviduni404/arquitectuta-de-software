@@ -1,0 +1,77 @@
+membrete: {
+  label: |md
+    **Autor:** Argenis David Torres Ortega
+
+    **Fecha:** 12/12/2026
+
+    **Versión:** 1.0
+  |
+  shape: rectangle
+  style: {
+    fill: "#F0F4F8"
+    stroke: "#64748B"
+    border-radius: 5
+    font-size: 12
+  }
+}
+
+direction: right
+
+title: {
+  label: "MADR - Aplicacion de Patrones GRASP"
+  near: top-center
+  shape: text
+}
+
+cliente: "Fichas Regionales" {
+  style.fill: "#DBEAFE"
+}
+
+controlador: "Controlador de Consultas\nController" {
+  style.fill: "#BFDBFE"
+}
+
+productores: "Servicio de Productores\nHigh Cohesion" {
+  style.fill: "#BBF7D0"
+}
+
+validacion: "Servicio de Validacion\nInformation Expert" {
+  style.fill: "#BBF7D0"
+}
+
+adaptador: "Adaptador Mi Registro Rural\nLow Coupling / Indirection" {
+  style.fill: "#FDE68A"
+}
+
+contrato: "Interfaz de Integracion\nProtected Variations" {
+  style.fill: "#E9D5FF"
+}
+
+registro: "Mi Registro Rural" {
+  style.fill: "#DBEAFE"
+}
+
+broker: "Broker de Mensajeria\nIndirection" {
+  shape: queue
+  style.fill: "#FDE68A"
+}
+
+auditoria: "Servicio de Auditoria" {
+  style.fill: "#FECACA"
+}
+
+cliente -> controlador: "Solicita consulta"
+
+controlador -> productores: "Delega operacion"
+
+productores -> validacion: "Valida datos"
+
+productores -> contrato: "Solicita informacion"
+
+contrato -> adaptador: "Utiliza implementacion"
+
+adaptador -> registro: "Consulta autorizada"
+
+productores -> broker: "Publica evento"
+
+broker -> auditoria: "Entrega evento"
