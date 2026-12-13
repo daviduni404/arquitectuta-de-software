@@ -1,0 +1,117 @@
+direction: down
+
+membrete: {
+  label: |md
+    **Autor:** Argenis David Torres Ortega
+
+    **Fecha:** 12/12/2026
+
+    **Versión:** 1.0
+  |
+  shape: rectangle
+  style: {
+    fill: "#F0F4F8"
+    stroke: "#64748B"
+    border-radius: 5
+    font-size: 12
+  }
+}
+
+title: {
+  label: "MADR - Arbol de Decisiones de Interoperabilidad"
+  near: top-center
+  shape: text
+}
+
+inicio: "Solicitud de intercambio" {
+  shape: oval
+  style.fill: "#DBEAFE"
+}
+
+autenticacion: "Identidad valida?" {
+  shape: diamond
+}
+
+autorizacion: "Tiene permisos?" {
+  shape: diamond
+}
+
+validacion: "Datos validos?" {
+  shape: diamond
+}
+
+tipo: "Requiere respuesta inmediata?" {
+  shape: diamond
+}
+
+api: "Procesamiento mediante API REST" {
+  style.fill: "#DCFCE7"
+}
+
+broker: "Enviar al Broker de Mensajeria" {
+  style.fill: "#FEF3C7"
+}
+
+disponibilidad: "Sistema receptor disponible?" {
+  shape: diamond
+}
+
+procesar: "Procesar intercambio" {
+  style.fill: "#DCFCE7"
+}
+
+reintento: "Aplicar reintentos controlados" {
+  style.fill: "#FEF3C7"
+}
+
+resultado: "Intercambio exitoso?" {
+  shape: diamond
+}
+
+exito: "Registrar resultado exitoso" {
+  style.fill: "#BBF7D0"
+}
+
+error: "Registrar error y generar alerta" {
+  style.fill: "#FECACA"
+}
+
+rechazo: "Rechazar solicitud" {
+  style.fill: "#FECACA"
+}
+
+fin: "Fin del proceso" {
+  shape: oval
+  style.fill: "#DBEAFE"
+}
+
+inicio -> autenticacion
+
+autenticacion -> autorizacion: "Si"
+autenticacion -> rechazo: "No"
+
+autorizacion -> validacion: "Si"
+autorizacion -> rechazo: "No"
+
+validacion -> tipo: "Si"
+validacion -> error: "No"
+
+tipo -> api: "Si"
+tipo -> broker: "No"
+
+api -> disponibilidad
+broker -> disponibilidad
+
+disponibilidad -> procesar: "Si"
+disponibilidad -> reintento: "No"
+
+procesar -> resultado
+
+resultado -> exito: "Si"
+resultado -> error: "No"
+
+exito -> fin
+error -> fin
+rechazo -> fin
+
+reintento -> disponibilidad: "Nuevo intento"
