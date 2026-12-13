@@ -1,0 +1,79 @@
+membrete: {
+  label: |md
+    **Autor:** Argenis David Torres Ortega
+
+    **Fecha:** 12/12/2026
+
+    **Versión:** 1.0
+  |
+  shape: rectangle
+  style: {
+    fill: "#F0F4F8"
+    stroke: "#64748B"
+    border-radius: 5
+    font-size: 12
+  }
+}
+
+direction: right
+
+title: {
+  label: "MADR - Analisis ATAM: Riesgos y Mitigaciones"
+  near: top-center
+  shape: text
+}
+
+riesgos: "1. Riesgos Arquitectonicos" {
+  direction: down
+  style.fill: "#FEE2E2"
+
+  integracion: "R-01: Fallas de integracion"
+  acceso: "R-02: Acceso no autorizado"
+  sobrecarga: "R-03: Sobrecarga de servicios"
+  caida: "R-04: Caida de sistemas externos"
+  mensajes: "R-05: Perdida o duplicacion de mensajes"
+  datos: "R-06: Datos inconsistentes"
+  conectividad: "R-07: Fallas de conectividad"
+}
+
+mitigaciones: "2. Estrategias de Mitigacion" {
+  direction: down
+  style.fill: "#FEF3C7"
+
+  adaptadores: "Adaptadores de integracion"
+  identidad: "Autenticacion, RBAC y MFA"
+  escalamiento: "Balanceo y escalamiento"
+  reintentos: "Reintentos y aislamiento de fallas"
+  broker: "Mensajeria persistente y cola de errores"
+  calidad: "Validacion y gobierno de datos"
+  redundancia: "Monitoreo y redundancia"
+}
+
+atributos: "3. Atributos de Calidad" {
+  direction: down
+  style.fill: "#DCFCE7"
+
+  interoperabilidad: "Interoperabilidad"
+  seguridad: "Seguridad"
+  rendimiento: "Rendimiento"
+  resiliencia: "Resiliencia"
+  confiabilidad: "Confiabilidad"
+  gobierno: "Calidad de datos"
+  disponibilidad: "Disponibilidad"
+}
+
+riesgos.integracion -> mitigaciones.adaptadores
+riesgos.acceso -> mitigaciones.identidad
+riesgos.sobrecarga -> mitigaciones.escalamiento
+riesgos.caida -> mitigaciones.reintentos
+riesgos.mensajes -> mitigaciones.broker
+riesgos.datos -> mitigaciones.calidad
+riesgos.conectividad -> mitigaciones.redundancia
+
+mitigaciones.adaptadores -> atributos.interoperabilidad
+mitigaciones.identidad -> atributos.seguridad
+mitigaciones.escalamiento -> atributos.rendimiento
+mitigaciones.reintentos -> atributos.resiliencia
+mitigaciones.broker -> atributos.confiabilidad
+mitigaciones.calidad -> atributos.gobierno
+mitigaciones.redundancia -> atributos.disponibilidad
