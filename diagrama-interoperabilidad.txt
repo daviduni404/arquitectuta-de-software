@@ -1,0 +1,142 @@
+direction: right
+
+membrete: {
+  label: |md
+    **Autor:** Argenis David Torres Ortega
+
+    **Fecha:** 12/12/2026
+
+    **Versión:** 1.0
+  |
+  shape: rectangle
+  style: {
+    fill: "#F0F4F8"
+    stroke: "#64748B"
+    border-radius: 5
+    font-size: 12
+  }
+}
+
+title: {
+  label: "MADR - Diagrama de Componentes"
+  near: top-center
+  shape: text
+}
+
+usuarios: "Aplicaciones y entidades consumidoras" {
+  shape: rectangle
+  style.fill: "#DBEAFE"
+}
+
+gateway: "API Gateway" {
+  shape: rectangle
+  style.fill: "#FDE68A"
+}
+
+plataforma: "Plataforma de Interoperabilidad" {
+  direction: down
+  style.fill: "#F8FAFC"
+  style.stroke: "#2563EB"
+  style.stroke-width: 3
+
+  controladores: "1. Controladores" {
+    style.fill: "#DBEAFE"
+
+    integracion: "Controlador de Integracion"
+    consultas: "Controlador de Consultas"
+    eventos: "Controlador de Eventos"
+  }
+
+  servicios: "2. Servicios de Negocio" {
+    style.fill: "#DCFCE7"
+
+    productores: "Servicio de Productores"
+    territorial: "Servicio Territorial"
+    validacion: "Servicio de Validacion"
+    transformacion: "Servicio de Transformacion"
+    orquestacion: "Servicio de Orquestacion"
+  }
+
+  integracion: "3. Integracion y Mensajeria" {
+    style.fill: "#FEF3C7"
+
+    registro: "Adaptador Mi Registro Rural"
+    fichas: "Adaptador Fichas Regionales"
+    sectorial: "Adaptador Sectorial"
+    publicador: "Publicador de Eventos"
+    consumidor: "Consumidor de Eventos"
+  }
+
+  persistencia: "4. Persistencia" {
+    style.fill: "#F3E8FF"
+
+    configuracion: "Repositorio de Integraciones"
+    auditoria: "Repositorio de Auditoria"
+    errores: "Repositorio de Errores"
+  }
+
+  soporte: "5. Seguridad y Monitoreo" {
+    style.fill: "#FEE2E2"
+
+    permisos: "Validador de Permisos"
+    registro: "Registro de Actividades"
+    monitor: "Monitor de Integraciones"
+  }
+
+  controladores.integracion -> servicios.orquestacion
+  controladores.consultas -> servicios.productores
+  controladores.consultas -> servicios.territorial
+  controladores.eventos -> integracion.consumidor
+
+  servicios.orquestacion -> servicios.validacion
+  servicios.validacion -> servicios.transformacion
+
+  servicios.orquestacion -> integracion.registro
+  servicios.orquestacion -> integracion.fichas
+  servicios.orquestacion -> integracion.sectorial
+
+  servicios.orquestacion -> integracion.publicador
+  integracion.consumidor -> servicios.orquestacion
+
+  servicios.orquestacion -> persistencia.configuracion
+  servicios.orquestacion -> persistencia.auditoria
+  servicios.orquestacion -> persistencia.errores
+
+  servicios.orquestacion -> soporte.permisos
+  servicios.orquestacion -> soporte.registro
+  soporte.registro -> soporte.monitor
+}
+
+broker: "Broker de Mensajeria" {
+  shape: queue
+  style.fill: "#FEF3C7"
+}
+
+sistemas: "Sistemas Externos" {
+  direction: down
+  style.fill: "#E0E7FF"
+
+  registro: "Mi Registro Rural"
+  fichas: "Fichas Regionales"
+  sector: "ADR / ANT / UPRA / Otros"
+}
+
+datos: "Base de Datos de Integracion" {
+  shape: cylinder
+  style.fill: "#F3E8FF"
+}
+
+usuarios -> gateway
+gateway -> plataforma.controladores.integracion
+gateway -> plataforma.controladores.consultas
+
+plataforma.integracion.registro -> sistemas.registro
+plataforma.integracion.fichas -> sistemas.fichas
+plataforma.integracion.sectorial -> sistemas.sector
+
+plataforma.integracion.publicador -> broker
+broker -> plataforma.integracion.consumidor
+
+plataforma.persistencia.configuracion -> datos
+plataforma.persistencia.auditoria -> datos
+plataforma.persistencia.errores -> datos
