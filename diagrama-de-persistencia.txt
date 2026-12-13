@@ -1,0 +1,122 @@
+membrete: {
+  label: |md
+    **Autor:** Argenis David Torres Ortega
+
+    **Fecha:** 12/12/2026
+
+    **Versión:** 1.0
+  |
+  shape: rectangle
+  style: {
+    fill: "#F0F4F8"
+    stroke: "#64748B"
+    border-radius: 5
+    font-size: 12
+  }
+}
+
+direction: right
+
+title: {
+  label: "MADR - Arquitectura de Persistencia de Datos"
+  near: top-center
+  shape: text
+}
+
+fuentes: "1. Sistemas de Origen" {
+  direction: down
+  style.fill: "#DBEAFE"
+
+  registro: "Mi Registro Rural"
+  fichas: "Fichas Regionales"
+  sector: "Sistemas Sectoriales"
+}
+
+operacionales: "2. Datos Operacionales" {
+  direction: down
+  style.fill: "#DCFCE7"
+
+  bd_registro: "BD Mi Registro Rural" {
+    shape: cylinder
+  }
+
+  bd_fichas: "Repositorio Fichas Regionales" {
+    shape: cylinder
+  }
+
+  bd_sector: "Fuentes de Datos Sectoriales" {
+    shape: cylinder
+  }
+}
+
+integracion: "3. Plataforma de Interoperabilidad" {
+  direction: down
+  style.fill: "#FEF3C7"
+
+  servicios: "Servicios de Integracion"
+  validacion: "Validacion y Transformacion"
+  eventos: "Procesamiento de Eventos"
+}
+
+persistencia: "4. Persistencia de Integracion" {
+  direction: down
+  style.fill: "#F3E8FF"
+
+  configuracion: "Configuracion y Estados" {
+    shape: cylinder
+  }
+
+  auditoria: "Registros de Auditoria" {
+    shape: cylinder
+  }
+
+  errores: "Registro de Errores" {
+    shape: cylinder
+  }
+}
+
+analitica: "5. Plataforma Analitica" {
+  direction: down
+  style.fill: "#D1FAE5"
+
+  catalogo: "Catalogo de Datos"
+  lakehouse: "Lakehouse" {
+    shape: cylinder
+  }
+  reportes: "Reportes e Indicadores"
+}
+
+proteccion: "6. Proteccion de Datos" {
+  direction: down
+  style.fill: "#FEE2E2"
+
+  acceso: "Control de Acceso"
+  cifrado: "Cifrado"
+  respaldos: "Copias de Seguridad"
+  recuperacion: "Recuperacion"
+}
+
+fuentes.registro -> operacionales.bd_registro
+fuentes.fichas -> operacionales.bd_fichas
+fuentes.sector -> operacionales.bd_sector
+
+operacionales.bd_registro -> integracion.servicios
+operacionales.bd_fichas -> integracion.servicios
+operacionales.bd_sector -> integracion.servicios
+
+integracion.servicios -> integracion.validacion
+integracion.validacion -> integracion.eventos
+
+integracion.servicios -> persistencia.configuracion
+integracion.servicios -> persistencia.auditoria
+integracion.eventos -> persistencia.errores
+
+integracion.validacion -> analitica.lakehouse
+
+analitica.catalogo -> analitica.lakehouse
+analitica.lakehouse -> analitica.reportes
+
+proteccion.acceso -> persistencia.configuracion
+proteccion.cifrado -> analitica.lakehouse
+proteccion.respaldos -> persistencia.auditoria
+proteccion.recuperacion -> analitica.lakehouse
